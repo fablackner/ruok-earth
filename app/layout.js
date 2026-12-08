@@ -1,8 +1,9 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'earth-data-chat',
-  description: 'Ask about earthquakes, weather, volcanoes, space weather and other live Earth data.',
+  title: 'How are you, Earth?',
+  description:
+    'Ask Earth how it is doing — live global temperature, sea ice, earthquakes, volcanoes, weather, space weather, and more, answered by the planet itself.',
 };
 
 export default function RootLayout({ children }) {

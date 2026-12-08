@@ -22,7 +22,7 @@ export async function POST(req) {
     messages: await convertToModelMessages(messages),
     tools,
     // Several steps for call → result → follow-up; the cap stops a loop.
-    stopWhen: isStepCount(6),
+    stopWhen: isStepCount(8),
   });
 
   return createUIMessageStreamResponse({

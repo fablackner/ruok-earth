@@ -1,9 +1,9 @@
 {
-  "name": "earth-data-chat",
+  "name": "earth-chat",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "earth-data-chat: a web chat for Earth observation and natural hazard data from the earth-data-mcp server",
+  "description": "How are you, Earth? — talk directly to planet Earth, grounded in live Earth observation and natural hazard data from earth-data-mcp",
   "engines": {
     "node": ">=22"
   },
@@ -17,7 +17,7 @@
     "@ai-sdk/openai": "^4.0.71",
     "@ai-sdk/react": "^4.0.147",
     "ai": "^7.0.107",
-    "next": "^16.4.2",
+    "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0"
