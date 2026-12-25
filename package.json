@@ -1,9 +1,9 @@
 {
-  "name": "earth-chat",
+  "name": "ruok-earth",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "How are you, Earth? — talk directly to planet Earth, grounded in live Earth observation and natural hazard data from earth-data-mcp",
+  "description": "ruok.earth — Ask Earth how it's doing. Grounded in live data from earth-data-mcp.",
   "engines": {
     "node": ">=22"
   },

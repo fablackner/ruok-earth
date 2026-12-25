@@ -1,48 +1,44 @@
 <p align="center">
-  <img src="assets/icon.svg" alt="earth-chat icon" width="128">
+  <img src="assets/icon.png" alt="ruok.earth icon" width="128">
 </p>
 
-<h1 align="center">How are you, Earth? (earth-chat)</h1>
+<h1 align="center">ruok.earth</h1>
 
-A conversational web chat where you ask planet Earth how it is doing — and Earth
-answers in first person, grounded in live planetary sensors, natural hazard feeds,
-and space-weather observations.
+<p align="center">
+  <strong>Ask Earth how it's doing.</strong>
+</p>
 
-Ask *"How are you, Earth?"* for a full vital-signs check-up (global temperature anomaly,
-polar sea ice, El Niño/La Niña, greenhouse gases, earthquakes, active disasters, solar
-activity, and nearby asteroids), then keep asking to drill deeper into any region,
-city, river, volcano, or vital sign.
+A small, funny web chat app where you text Earth (`"earth, are you ok?"`), and a
+scrappy, frantic, big-hearted 4.5-billion-year-old planet texts you back in 1–4
+sentences — grounded in live planetary data.
 
 Data comes from [earth-data-mcp](https://github.com/fablackner/earth-data-mcp), an MCP
-server covering NASA GISTEMP global temperature, NSIDC polar sea ice, NOAA ENSO,
-NOAA GML greenhouse gases (CO2, CH4, N2O), NASA/JPL close-approach asteroids,
-Open-Meteo weather/air quality/marine/flood discharge, US NWS & MeteoAlarm warnings,
-USGS earthquakes, Smithsonian volcanoes, GDACS disasters, NOAA space weather, and NASA
-EONET events. Companion Discord bot: `earth-chat-discord`.
+server covering USGS earthquakes, NOAA `tsunami.gov` & NWS tsunami alerts, Smithsonian
+volcanoes, NOAA space weather, NASA GISTEMP global temperature, NSIDC polar sea ice,
+NOAA ENSO, NOAA GML greenhouse gases (CO2, CH4, N2O), NASA/JPL close-approach
+asteroids, Open-Meteo weather/air quality/marine/flood discharge, US NWS & MeteoAlarm
+warnings, GDACS disasters, and NASA EONET events. Companion Discord bot:
+[earth-chat-discord](https://github.com/fablackner/earth-chat-discord).
 
-## Stack
+## Earth's persona & Serious-Event Mode
 
-- **Next.js** (App Router) on Vercel
-- `app/api/chat/route.js`: `streamText` with the MCP server's tools, via `@ai-sdk/mcp`
-- `components/`: `Chat.js` (`useChat` from `@ai-sdk/react`, hero check-in, follow-up chips), `Message.js` (Markdown rendering), `ToolCall.js` (planetary sensing indicator)
-- `lib/mcp.js`: cached MCP client; tools are discovered at run time, so new server tools need no change here
-- `lib/instructions.js`: Earth's first-person voice, selection/context rules, and strict honesty/safety guardrails
-- `lib/model.js`: the model provider (configured for DeepInfra with `DeepSeek-V4-Flash` via `@ai-sdk/openai`)
+- **Texting a wild-card friend:** 1–4 sentences, scrappy and earnest humour about itself (never about people or victims), replies in the user's language, deflects off-topic requests in character, and keeps "are you ok" strictly about the planet.
+- **Serious-Event Mode:** On any earthquake **M6.5+**, any **active tsunami warning**, a **USGS PAGER orange/red** alert, or news of **casualties**, Earth drops the jokes for that event (`"Yes, this one is serious."`), states what happened, where, and when, links official sources (USGS event page, [tsunami.gov](https://www.tsunami.gov/)), and directs people to local authorities.
 
-## Voice & reporting rules
+## Stack & budget guardrails
 
-- **Speak as Earth.** Warm, grounded, observant first-person voice backed immediately by real numbers, units, and timestamps.
-- **Select, don't relay.** A feed of 30 events becomes the five or six that matter, plus one line on what was left out.
-- **Add background.** Each reported item gets a sentence of concrete context.
-- **Stay honest.** Figures come only from the live data. Casualties, evacuations, tsunamis, and orange/red alerts drop all playfulness immediately, lead the reply, and are stated plainly and soberly.
+- **Next.js** (App Router) on Vercel — desktop & mobile web, no login
+- `app/api/chat/route.js`: `streamText` with MCP tools via `@ai-sdk/mcp`, bounded to last 16 messages, max 600 chars per user message, `maxOutputTokens: 500`, `isStepCount(5)`
+- `lib/instructions.js`: deterministic system prompt prefix for DeepInfra prefix caching
+- `lib/model.js`: DeepInfra (`deepseek-ai/DeepSeek-V4-Flash`) via `@ai-sdk/openai`
 
 ## Environment variables
 
 | Variable | Notes |
 | --- | --- |
 | `EARTH_DATA_MCP_URL` | required, e.g. `https://earth-data-mcp.vercel.app/mcp` |
-| `OPENAI_API_KEY` | required (your DeepInfra or OpenAI API key; also accepts `DEEPINFRA_API_KEY`) |
-| `OPENAI_BASE_URL` | optional, defaults to `https://api.deepinfra.com/v1/openai` (set to `https://api.openai.com/v1` for OpenAI) |
+| `OPENAI_API_KEY` | required (DeepInfra or OpenAI key; also accepts `DEEPINFRA_API_KEY`) |
+| `OPENAI_BASE_URL` | optional, defaults to `https://api.deepinfra.com/v1/openai` |
 | `OPENAI_MODEL` | optional, defaults to `deepseek-ai/DeepSeek-V4-Flash` on DeepInfra (or `gpt-5.4-mini` on OpenAI) |
 
 ## Develop and deploy

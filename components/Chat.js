@@ -3,30 +3,29 @@
 import { useChat } from '@ai-sdk/react';
 import { useEffect, useRef, useState } from 'react';
 
+import EarthLogo from './EarthLogo';
 import Message from './Message';
 import { isToolPart } from './ToolCall';
 
-const HERO_PROMPT = 'How are you, Earth?';
+const HERO_PROMPT = 'Earth, are you ok?';
 
 const STARTER_PROMPTS = [
-  'Do you have a fever right now?',
-  'How are your polar ice caps?',
-  "What's shaking on your crust today?",
-  'Is the Sun acting up — any aurora?',
-  'Any asteroids passing close by?',
-  "How's the air and weather in Tokyo?",
+  'Any big quakes or tsunamis?',
+  'Are your volcanoes behaving?',
+  'Is the Sun messing with you?',
+  'Do you have a fever?',
+  'How are your ice caps holding up?',
 ];
 
 const FOLLOWUP_CATALOG = [
-  { tool: 'get_sea_ice', prompt: 'Zoom in on your polar ice' },
-  { tool: 'get_global_temperature', prompt: 'Tell me more about your temperature fever' },
-  { tool: 'get_enso_status', prompt: 'Are you in El Niño or La Niña?' },
-  { tool: 'get_greenhouse_gases', prompt: 'Check your greenhouse gases' },
-  { tool: 'search_earthquakes', prompt: 'Any big earthquakes today?' },
-  { tool: 'search_volcanic_activity', prompt: 'Which of your volcanoes are active?' },
-  { tool: 'search_disasters', prompt: 'Any major disasters right now?' },
-  { tool: 'get_space_weather', prompt: "How's the Sun treating your shield?" },
-  { tool: 'get_near_earth_objects', prompt: 'Any asteroids passing nearby?' },
+  { tool: 'search_volcanic_activity', prompt: 'Any volcanoes acting up?' },
+  { tool: 'get_tsunami_alerts', prompt: 'Any tsunami warnings?' },
+  { tool: 'search_earthquakes', prompt: "What's shaking right now?" },
+  { tool: 'get_space_weather', prompt: "How's the Sun treating you?" },
+  { tool: 'get_global_temperature', prompt: 'How bad is your fever?' },
+  { tool: 'get_sea_ice', prompt: 'How are your ice caps?' },
+  { tool: 'get_near_earth_objects', prompt: 'Any asteroids passing by?' },
+  { tool: 'search_disasters', prompt: 'Anything serious going on?' },
 ];
 
 function getUsedTools(messages) {
@@ -53,7 +52,6 @@ function getFollowUps(messages) {
       .flatMap((m) => (m.parts ?? []).filter((p) => p.type === 'text').map((p) => p.text.trim())),
   );
 
-  // Prefer unexplored vital signs first, then fall back to remaining prompts not yet sent.
   const unexplored = FOLLOWUP_CATALOG.filter((f) => !used.has(f.tool) && !sentTexts.has(f.prompt));
   const pool =
     unexplored.length >= 4
@@ -91,8 +89,10 @@ export default function Chat() {
     <main>
       <header>
         <div className="brand">
-          <img src="/icon.svg" alt="" width="28" height="28" />
-          <h1>How are you, Earth?</h1>
+          <EarthLogo size={30} blink className="header-icon" />
+          <h1>
+            ruok<span className="dot-earth">.earth</span>
+          </h1>
         </div>
         {messages.length > 0 && (
           <button type="button" className="reset" onClick={resetChat}>
@@ -104,9 +104,11 @@ export default function Chat() {
       <div className="messages">
         {messages.length === 0 && (
           <div className="empty">
-            <img className="hero-icon" src="/icon.svg" alt="Planet Earth" width="56" height="56" />
-            <h2>How are you, Earth?</h2>
-            <p>Ask the planet directly — live global sensors, answered in Earth&apos;s own voice.</p>
+            <EarthLogo size={84} blink className="hero-icon" alt="ruok.earth" />
+            <h2>
+              ruok<span className="dot-earth">.earth</span>
+            </h2>
+            <p className="pitch">Ask Earth how it&apos;s doing.</p>
             <div className="suggestions">
               <button className="primary" onClick={() => send(HERO_PROMPT)}>
                 {HERO_PROMPT}
@@ -117,6 +119,10 @@ export default function Chat() {
                 </button>
               ))}
             </div>
+            <p className="sources-note">
+              Live data from USGS, NOAA, tsunami.gov, NASA &amp; Smithsonian. For safety alerts,
+              always follow local authorities.
+            </p>
           </div>
         )}
 
@@ -124,11 +130,23 @@ export default function Chat() {
           <Message key={m.id} message={m} />
         ))}
 
-        {status === 'submitted' && <div className="msg assistant thinking">…</div>}
+        {status === 'submitted' && (
+          <div className="msg assistant">
+            <EarthLogo size={26} blink className="avatar" />
+            <div className="msg-body">
+              <div className="bubble typing" aria-label="Earth is typing">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+          </div>
+        )}
+
         {error && <div className="error">Something went wrong: {error.message}</div>}
 
         {followUps.length > 0 && (
-          <div className="followups" aria-label="Ask Earth more">
+          <div className="followups" aria-label="Keep texting Earth">
             {followUps.map((prompt) => (
               <button key={prompt} type="button" onClick={() => send(prompt)}>
                 {prompt}
@@ -149,11 +167,12 @@ export default function Chat() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask Earth anything — or dig deeper into what it just said…"
+          placeholder='Text Earth… e.g. "earth, are you ok?"'
+          maxLength={600}
           autoFocus
         />
         {busy ? (
-          <button type="button" onClick={stop}>
+          <button type="button" className="stop" onClick={stop}>
             Stop
           </button>
         ) : (

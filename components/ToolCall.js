@@ -3,6 +3,7 @@ const toolName = (part) => (part.type === 'dynamic-tool' ? part.toolName : part.
 
 const TOOL_LABELS = {
   get_earth_pulse: 'checking vital signs',
+  get_tsunami_alerts: 'checking tsunami alerts',
   get_global_temperature: 'taking temperature',
   get_sea_ice: 'checking polar ice caps',
   get_enso_status: 'sensing Pacific currents',
