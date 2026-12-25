@@ -22,6 +22,14 @@ const TOOL_LABELS = {
   search_natural_events: 'scanning satellite events',
   search_disasters: 'checking disaster alerts',
   get_space_weather: 'sensing solar wind',
+  get_ocean_temperature: 'dipping a toe in the ocean',
+  get_sea_level: 'measuring sea level',
+  get_ozone_hole: 'checking ozone layer',
+  get_snow_cover: 'counting snowfields',
+  get_earth_rotation: 'timing the spin',
+  get_fireballs: 'looking for meteor hits',
+  get_earth_photo: 'taking a selfie',
+  get_wildlife_sightings: 'spotting wildlife',
 };
 
 export default function ToolCall({ part }) {

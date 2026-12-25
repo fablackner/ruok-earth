@@ -15,17 +15,27 @@ const STARTER_PROMPTS = [
   'Is the Sun messing with you?',
   'Do you have a fever?',
   'How are your ice caps holding up?',
+  'Send me a selfie!',
+  'Seen any cool animals today?',
 ];
 
 const FOLLOWUP_CATALOG = [
   { tool: 'search_volcanic_activity', prompt: 'Any volcanoes acting up?' },
   { tool: 'get_tsunami_alerts', prompt: 'Any tsunami warnings?' },
   { tool: 'search_earthquakes', prompt: "What's shaking right now?" },
+  { tool: 'get_earth_photo', prompt: 'Send me a selfie!' },
   { tool: 'get_space_weather', prompt: "How's the Sun treating you?" },
   { tool: 'get_global_temperature', prompt: 'How bad is your fever?' },
   { tool: 'get_sea_ice', prompt: 'How are your ice caps?' },
   { tool: 'get_near_earth_objects', prompt: 'Any asteroids passing by?' },
   { tool: 'search_disasters', prompt: 'Anything serious going on?' },
+  { tool: 'get_wildlife_sightings', prompt: 'Seen any cool animals today?' },
+  { tool: 'get_ocean_temperature', prompt: 'How warm are your oceans?' },
+  { tool: 'get_fireballs', prompt: 'Did any space rocks hit you?' },
+  { tool: 'get_earth_rotation', prompt: 'Are you spinning on time?' },
+  { tool: 'get_ozone_hole', prompt: "How's your ozone hole?" },
+  { tool: 'get_sea_level', prompt: 'How fast are your seas rising?' },
+  { tool: 'get_snow_cover', prompt: 'How much snow do you have?' },
 ];
 
 function getUsedTools(messages) {

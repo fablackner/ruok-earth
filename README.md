@@ -14,9 +14,11 @@ sentences — grounded in live planetary data.
 
 Data comes from [earth-data-mcp](https://github.com/fablackner/earth-data-mcp), an MCP
 server covering USGS earthquakes, NOAA `tsunami.gov` & NWS tsunami alerts, Smithsonian
-volcanoes, NOAA space weather, NASA GISTEMP global temperature, NSIDC polar sea ice,
-NOAA ENSO, NOAA GML greenhouse gases (CO2, CH4, N2O), NASA/JPL close-approach
-asteroids, Open-Meteo weather/air quality/marine/flood discharge, US NWS & MeteoAlarm
+volcanoes, NOAA space weather, NASA GISTEMP global temperature, NOAA ocean surface
+temperature, satellite sea level, NSIDC polar sea ice, Rutgers snow cover, the NASA
+ozone hole record, NOAA ENSO, NOAA GML greenhouse gases (CO2, CH4, N2O), NASA/JPL
+close-approach asteroids and fireballs, IERS length of day, the magnetic north pole,
+NASA EPIC photos of Earth, iNaturalist wildlife sightings, Open-Meteo weather/air quality/marine/flood discharge, US NWS & MeteoAlarm
 warnings, GDACS disasters, and NASA EONET events. Companion Discord bot:
 [earth-chat-discord](https://github.com/fablackner/earth-chat-discord).
 

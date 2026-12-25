@@ -292,6 +292,15 @@ h1 {
 .bubble th, .bubble td { border: 1px solid var(--border); padding: 4px 10px; }
 .bubble a { color: var(--green); font-weight: 500; text-decoration: underline; text-decoration-color: var(--yellow-line); text-underline-offset: 2px; }
 
+.bubble .earth-photo {
+  display: block;
+  width: min(320px, 100%);
+  height: auto;
+  margin: 8px 0 4px;
+  border-radius: 12px;
+  background: #000;
+}
+
 .bubble.typing {
   display: inline-flex;
   align-items: center;
